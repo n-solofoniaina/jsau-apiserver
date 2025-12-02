@@ -2,9 +2,12 @@
   "name": "jsau-apiserver",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "start": "node ./bin/www",
-    "test:ci":"echo 'Bonjour'"
+    "start": "node start.js",
+    "start:watch": "node --watch start.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "lint": "eslint ."
   },
   "dependencies": {
     "cookie-parser": "~1.4.4",
@@ -12,6 +15,18 @@
     "ejs": "~2.6.1",
     "express": "~4.16.1",
     "http-errors": "~1.6.3",
-    "morgan": "~1.9.1"
-  }
+    "morgan": "~1.9.1",
+    "multer": "2.0.2",
+    "uuid": "13.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "jest": "30.2.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {}
+    }
 }

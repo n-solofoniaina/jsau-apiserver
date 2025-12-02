@@ -1,0 +1,14 @@
+node_modules/
+images/
+npm-debug.log
+.DS_Store
+tmp/
+.env
+.idea/
+.vscode/
+
+# Ignore tous les fichiers générés
+*.log
+*.tmp
+
+
