@@ -6,8 +6,12 @@ default:
     paths:
       - .npm/
 
-    test:
-    script:
-      - npm ci --cache .npm --prefer-offline
-      - npm run test:ci
+stages:
+  - test
+
+test:
+  stage: test
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run test:ci
 
