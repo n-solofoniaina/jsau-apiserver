@@ -14,8 +14,9 @@ test:
   script:
     - npm ci --cache .npm --prefer-offline
     - npm run test
-  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)%/'
+  coverage: '/All files[^|]*\|[^|]*\s+(\d+\.\d+)%/'
   artifacts:
+    when: always
     reports:
       coverage_report:
         coverage_format: cobertura
