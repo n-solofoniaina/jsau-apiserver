@@ -14,4 +14,5 @@ test:
   script:
     - npm ci --cache .npm --prefer-offline
     - npm run test:ci
+    - cat coverage/coverage-summary.json
   coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)%/'
