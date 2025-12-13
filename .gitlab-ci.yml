@@ -13,5 +13,10 @@ test:
   stage: test
   script:
     - npm ci --cache .npm --prefer-offline
-    - npm test
-  coverage: '/All files[^|]*\|\s+([\d\.]+)%/'
+    - npm run test
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)%/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
