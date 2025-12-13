@@ -30,6 +30,11 @@
   },
   "jest": {
     "testEnvironment": "node",
-    "transform": {}
+    "transform": {},
+    "collectCoverage": true,
+    "coverageReporters": [
+      "text",
+      "json-summary"
+    ]
   }
 }
