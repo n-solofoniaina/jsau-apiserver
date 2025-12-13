@@ -10,15 +10,17 @@ npm install
 
 ## Démarage
 npm start
+
+
 Le serveur démarre par défaut sur le port 3001.
 
-##Tests
+## Tests
 npm test
 
-##Lint
+## Lint
 npm run lint
 
-#Routes principales
+## Routes principales
 GET /
 
 GET /observations
