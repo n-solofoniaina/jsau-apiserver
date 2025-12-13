@@ -1,18 +1,18 @@
 import express from 'express';
 import fs from 'fs/promises';
 import path from 'node:path';
-import { env } from 'node:process';
+//import { env } from 'node:process';
 import { randomUUID } from 'node:crypto';
 import multer from 'multer';
 
 
 const router = express.Router();
-//const dataFile = path.join(__dirname, './données/observations.json');
-const DATA_DIR = env.JSAU_REPOSITORY_DIR_PATH;
+//const dataFile = path.join(__dirname, './données/observations.json')/;
+//const DATA_DIR = env.JSAU_REPOSITORY_DIR_PATH;
+const DATA_DIR = "/tmp/data";
 const dataFile = path.join(DATA_DIR, "observations.json");
 const imagesDir = path.join(DATA_DIR, "images");
 
-console.log("bon fichier ? -> ", dataFile);
 
 
 async function gereStockage() {

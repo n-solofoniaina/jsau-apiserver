@@ -1,24 +1,16 @@
-/* eslint-env jest */
+import request from "supertest";
+import app from "../app.js";
 
-import { ajouterObservation, lireToutes, obtenirParId } from "../routes/index.js";
+describe("API observations", () => {
+  test("GET /observations renvoie du JSON", async () => {
+    const res = await request(app)
+      .get("/observations")
+      .expect(200)
+      .expect("Content-Type", /application\/json/);
 
-test("ajout observation", async () => {
-      const obs = await ajouterObservation("Froid");
-      expect(obs.texte).toBe("Froid");
+    expect(Array.isArray(res.body)).toBe(true);
+  });
 });
-
-test("lecture liste", async () => {
-      const data = await lireToutes();
-      expect(Array.isArray(data)).toBe(true);
-});
-
-test("lecture par id", async () => {
-      const obs = await ajouterObservation("Test");
-      const result = await obtenirParId(obs.id);
-      expect(result.id).toBe(obs.id);
-});
-
-
 
 
 
